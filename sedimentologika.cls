@@ -1113,4 +1113,7 @@ bib-item-sep = 8 pt plus 4 pt minus 2 pt}
 
   \if@anonymous
   \pdfvariable suppressoptionalinfo=\numexpr2+16+32+64+128 \relax
+    \AtEndPreamble{%
+  		\hypersetup{pdfauthor={}, pdftitle={}, pdfsubject={}, pdfkeywords={}}%
+  }
   \fi
