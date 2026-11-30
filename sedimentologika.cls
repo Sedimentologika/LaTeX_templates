@@ -8,7 +8,7 @@
 % https://oap.unige.ch/journals/sdk/
 % Current version with inputs from:
 % Jarred C Lloyd
-% Last updated: 2026-11-24
+% Last updated: 2026-11-30
 % Derived from seismica.cls, and WeAreAGC submission template.
 
 % ----------------------------------------------------------------------------------------
@@ -587,8 +587,13 @@ bib-item-sep = 8 pt plus 4 pt minus 2 pt}
 
 % Typefaces
 \RequirePackage{fontspec}
-\RequirePackage{lua-unicode-math}
-\UseInstance{lua-unicode-math-style}{ISO80000-2}
+\IfFileExists{lua-unicode-math.sty}{
+  \RequirePackage{lua-unicode-math}
+		\UseInstance{lua-unicode-math-style}{ISO80000-2}
+}{
+  \RequirePackage[math-style=ISO,bold-style=ISO]
+		{unicode-math}
+}
 
 \IfFontExistsTF{Noto Sans}{%
   \babelfont{rm}[%
